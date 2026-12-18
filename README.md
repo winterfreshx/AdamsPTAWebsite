@@ -6,9 +6,7 @@ green and gold, built mobile-first with [Astro](https://astro.build).
 
 - **Design docs:** [`designs/ANALYSIS.md`](designs/ANALYSIS.md) (audit of the old site) ·
   [`designs/PLAN.md`](designs/PLAN.md) (design system, sitemap, URL map) ·
-  [`designs/CHECKLIST.md`](designs/CHECKLIST.md) (build and verification checklist) ·
-  [`designs/DECISIONS.md`](designs/DECISIONS.md) (decisions for the PTA board) ·
-  [`designs/CLEANUP-2026-10.md`](designs/CLEANUP-2026-10.md) (October 2026 code cleanup: proposal and decisions)
+  [`designs/DECISIONS.md`](designs/DECISIONS.md) (decisions for the PTA board)
 - **Crawl of the old site:** [`designs/crawl/`](designs/crawl/)
 
 ## Run it locally
@@ -36,10 +34,11 @@ Most updates are one-line edits in `src/data/`:
 | Announcement bar, and the dates for Spirit Wear, the Big Give, Fall Fest and after-school enrollment. Each date window turns the announcement, the home-page card and the Donate button on and off automatically, in Seattle time, with no rebuild needed. **Update the dates each year.** | `src/data/announcements.ts` |
 | **Big Give amount raised:** change the one number `bigGive.raised` (for example `raised: 9_492.47,`). The home page card and the Big Give page both update from it. The community `goal` and `corporateMatchGoal` are next to it. | `src/data/announcements.ts` → `bigGive` |
 | **Big Give pledge form (flyer PDF):** replace the file each year, keeping the same name | `public/big-give-pledge-form.pdf` |
+| **New Family Packet (PDF):** replace the file when it's updated, keeping the same name | `public/adams-new-family-packet.pdf` |
 | Exec board, every PTA email address, grade reps | `src/data/contacts.ts` |
 | Bell times, address, principal, Tax ID, land acknowledgment | `src/data/site.ts` |
 | The school year shown on directory and exec-board labels. **Update each summer**, and shift the grade-rep grade labels in `contacts.ts` to match. | `src/data/schoolYear.ts` |
-| PayPal / Givebacks / Konstella / form / calendar links | `src/data/links.ts` |
+| PayPal / Givebacks / Konstella / form / calendar / RSVP links | `src/data/links.ts` |
 | Corporate matching employers (keep them alphabetical) | `src/data/corporateMatching.ts` |
 | Moveathon sponsors (logo files go in `src/assets/images/sponsors/`) | `src/data/sponsors.ts` |
 | Menu items | `src/data/nav.ts` |
@@ -66,8 +65,10 @@ on the morning after its `expires` date, with no rebuild or push. When no announ
 disappears. A nightly rebuild (13:00 UTC, about 5–6 am in Seattle) also refreshes what visitors without JavaScript, and search engines, see.
 To see how a page will look on a given day, build the site and run `npm run screenshot -- / --date 2026-10-23` (the image is saved in `screenshots/`).
 
-To add a new announcement, add an entry to the `announcements` list in the same file with its own `window`. Nothing is
-ever deleted automatically, so tidy up expired entries when you set up next year's dates.
+To add a new announcement, add an entry to the `announcements` list in the same file with its own `window`. A one-off
+event card on the home page works the same way: give it its own entry with a `window` in `announcements.ts` (see
+`fallFest`) and put the card in `src/pages/index.astro` with `scheduled(window)`. Nothing is ever deleted
+automatically. Remove one-off events once they're over, and update the yearly ones when you set up next year's dates.
 
 Page text lives in `src/pages/<page-name>.astro`, one file per URL. Search the code for `TODO(PTA)` to find content
 that needs a decision or a yearly refresh.
@@ -92,8 +93,9 @@ Every push to `main` runs `.github/workflows/deploy.yml`: build → `verify` →
 ### The domain and its DNS (at Wix)
 
 The domain was bought through Wix (registrar: Tucows) and its DNS stays at Wix (`ns14.wixdns.net`, `ns15.wixdns.net`).
-It's paid through **August 15, 2028**. It has **no email**: PTA email addresses are `@adamselementary.org`, a different
-domain on Google Workspace.
+It's paid through **August 15, 2028**. The Wix Premium site plan has been cancelled, but the **domain** stays in the
+Wix account, so keep **auto-renew on** and a current payment method there, or it will lapse. It has **no email**: PTA
+email addresses are `@adamselementary.org`, a different domain on Google Workspace.
 
 Records set in **Wix → Domains → `adamselementarypta.org` → ⋯ → Manage DNS Records**:
 
@@ -105,9 +107,9 @@ Records set in **Wix → Domains → `adamselementarypta.org` → ⋯ → Manage
 
 Check them any time with `dig A adamselementarypta.org` and `dig CNAME www.adamselementarypta.org`.
 
-**Rollback** (if ever needed): set the A records back to Wix's `185.230.63.107`, `185.230.63.171`, `185.230.63.186`
-and `www` back to `cdn1.wixdns.net`, reconnect the domain to the Wix site in Wix, and clear the custom domain in GitHub
-*Settings → Pages*. That only works while the Wix Premium plan is still active.
+**Undoing a bad change:** the old Wix site is gone (its plan was cancelled), so there's no Wix rollback. A deploy only
+replaces the live site after every check passes, so a failed check leaves the last good version up. To undo a change
+that did go live, revert its commit on `main` and the site redeploys.
 
 **Domain root vs. sub-folder:** the build adapts on its own. CI asks GitHub Pages where the site is served
 (`actions/configure-pages`) and passes that as `SITE_URL`/`SITE_BASE`. With the custom domain that's the domain root.
@@ -118,18 +120,6 @@ and the next deploy would build for that sub-folder with no code change. To test
 SITE_URL=https://winterfreshx.github.io SITE_BASE=/AdamsPTAWebsite npm run build
 SITE_BASE=/AdamsPTAWebsite npm run verify && SITE_BASE=/AdamsPTAWebsite npm run audit:contrast
 ```
-
-**Housekeeping notes:**
-- The `CNAME` file in the repo root was created by GitHub when the custom domain was saved. It duplicates
-  `public/CNAME`, which is what the build uses. Either can stay.
-- Saving the custom domain once triggered GitHub's built-in "pages-build-deployment" (Jekyll) run, which failed. That's
-  expected for an Astro site and harmless, because Pages deploys from our workflow.
-
-### After launch: remaining to-dos
-
-- [ ] **Cancel the Wix Premium site plan** about a week after launch (around October 11, 2026). Keep the **domain** in
-      the Wix account with **auto-renew on** and a current payment method, or it will lapse.
-- [ ] Make one real PayPal donation (any amount) and check that it returns to `/donationthanks` on the new site.
 
 ### Optional: transferring the domain away from Wix
 

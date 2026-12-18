@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A static Astro site for the Adams Elementary School PTA (Seattle). It replaces the PTA's old Wix site at adamselementarypta.org. Design intent, the old-site audit, the build checklist and the PTA board's decisions are in `designs/` (`ANALYSIS.md`, `PLAN.md`, `CHECKLIST.md`, `DECISIONS.md`, and `CLEANUP-2026-10.md` for the October 2026 code cleanup). `designs/crawl/` is a snapshot of the old Wix site (one extract per page plus `external-links.txt`). The verify script reads it, so don't delete it.
+A static Astro site for the Adams Elementary School PTA (Seattle), live at https://www.adamselementarypta.org since October 4, 2026. It replaced the PTA's old Wix site, which is now gone. `designs/` has the old-site audit (`ANALYSIS.md`), the design intent, sitemap and URL map (`PLAN.md`) and the PTA board's decisions (`DECISIONS.md`). The finished build checklist and the October 2026 cleanup notes were removed in December 2026 and are in git history. `designs/crawl/` is a snapshot of the old Wix site (one extract per page plus `external-links.txt`). The verify script reads it, so don't delete it.
 
 ## Commands
 
@@ -43,25 +43,15 @@ There is no unit-test runner or linter. `scripts/verify-links.mjs` fails if any 
 - the brand color pairs meet WCAG AA contrast
 - every external link opens in a new tab with `rel="noopener"`, shows the external icon, and has "(opens in a new tab)" for screen readers
 
-`scripts/test-menu.mjs` tests the navigation menu in real browser engines, on WebKit iPhone 15 and iPhone SE (320px), Chromium Pixel 7 and Chromium desktop:
-- **Mobile menu** (on `/` and `/about-our-pta`, opened from mid-page):
-  - the header fits the screen
-  - the menu opens and fills the screen from just under the header to the bottom, showing several links rather than one row
-  - the header stays pinned and its eagle logo is still on screen (its screenshot pixels match the menu-closed state)
-  - opening the menu doesn't move the page, and the last link can be reached by scrolling the menu
-  - the close button closes it and unlocks scrolling at the same page position, and the header is still sticky afterwards
-  - tapping a link navigates; a same-page link (PTA Calendar → `/#calendar`) closes the menu and scrolls to the section; Escape closes the menu
+`scripts/test-menu.mjs` tests the navigation menu in real browser engines: WebKit iPhone 15 and iPhone SE (320px), Chromium Pixel 7 and Chromium desktop.
+- **Mobile menu** (on `/` and `/about-our-pta`, opened from mid-page): the header fits and stays pinned with its eagle visible; the menu fills the screen below the header and shows several links; opening it doesn't move the page and the last link can be scrolled to; closing it (button or Escape) unlocks scrolling at the same position and the header is still sticky; links navigate, and a same-page link (PTA Calendar → `/#calendar`) closes the menu and scrolls to the section.
 - **Every page** fits a 320px screen with no sideways scrolling, and no button or flex link splits its text into side-by-side columns.
-- **Desktop dropdowns:**
-  - click opens one group at a time
-  - Escape closes
-  - a click after hovering keeps the dropdown open
-  - every menu link opens a real page
+- **Desktop dropdowns:** click opens one group at a time, Escape closes, a click after hovering keeps it open, and every menu link opens a real page.
 
-Run it after **any** change to the header, nav, layout, global CSS or page content, since long text can widen a page at 320px. Two things it guards against:
-- **Safari (iPhone) behaves differently from Chrome here.** Desktop Chrome checks alone are not enough, so use WebKit.
-- **Playwright's element `tap()`/`click()` scrolls the page first**, which hides scroll bugs. The script taps at screen coordinates instead. Keep it that way.
-- **Waits are conditions, never fixed delays** (`waitForFunction`, and `settle()` waits for finite CSS animations, capped at 2s).
+Run it after **any** change to the header, nav, layout, global CSS or page content, since long text can widen a page at 320px. Keep these rules in the script:
+- **Test in WebKit.** Safari (iPhone) behaves differently from Chrome here, so desktop Chrome checks alone are not enough.
+- **Tap at screen coordinates.** Playwright's element `tap()`/`click()` scrolls the page first, which hides scroll bugs.
+- **Wait on conditions, never fixed delays** (`waitForFunction`, and `settle()` waits for finite CSS animations, capped at 2s).
 
 The five sections run in parallel, each in its own browser, and the whole suite takes about 5 seconds. Shared script code is in `scripts/lib/`: `serve-dist.mjs` is the GitHub-Pages-like static server used by `test-menu.mjs`, `audit-contrast.mjs` and `screenshot.mjs`, and `site.mjs` gives those scripts and `verify-links.mjs` the `dist/` path, `BASE` (from `SITE_BASE`) and `listPages()` (the built pages minus redirect stubs, as URL paths).
 
@@ -81,10 +71,10 @@ The five sections run in parallel, each in its own browser, and the whole suite 
 
   Pages import from these files. Add new outside URLs to `links.ts` rather than hard-coding them.
   Write email links as `<EmailLink to={…} />` (optional `subject`; the text is the address unless you pass a slot), never a hand-built `mailto:` (`mailto()` itself is only for data that needs an href string, like the membership card list). Sponsor and supporter logos use `<LogoGrid items={…} />`.
-- **Date-based content is decided in the browser, in Seattle time.** `src/data/schedule.ts` defines date windows. `scheduled(window)` and `scheduledHref(window, in, out)` add data attributes plus a build-time default to an element, and an inline script in `BaseLayout` re-evaluates them on every page load. So content switches on the right day without a rebuild (the nightly rebuild only refreshes defaults for no-JS visitors). The windows live in `announcements.ts` (`spiritWear.window`, `bigGive.window`, `fallFest.window`, `afterSchoolEnrollment.window`) and drive the announcement bar, the home-page cards and hero button, and the header's Donate link (`donateCta` in `nav.ts` reuses `bigGive.window`). Windows are inclusive Seattle dates; `AnnouncementBar` hides the whole bar via CSS `:has()` when no item is visible. Expired entries are never removed automatically. Use `scheduled(w, { invert: true })` for fallback content shown outside a window. Never compare dates with `new Date()`/`toISOString()` (that's UTC); use `seattleToday()`.
+- **Date-based content is decided in the browser, in Seattle time.** `src/data/schedule.ts` defines date windows. `scheduled(window)` and `scheduledHref(window, in, out)` add data attributes plus a build-time default to an element, and an inline script in `BaseLayout` re-evaluates them on every page load. So content switches on the right day without a rebuild (the nightly rebuild only refreshes defaults for no-JS visitors). The windows live in `announcements.ts` (`spiritWear.window`, `bigGive.window`, `fallFest.window`, `afterSchoolEnrollment.window`) and drive the announcement bar, the home-page cards and hero button, and the header's Donate link (`donateCta` in `nav.ts` reuses `bigGive.window`). Windows are inclusive Seattle dates; `AnnouncementBar` hides the whole bar via CSS `:has()` when no item is visible. Expired entries are never removed automatically: delete one-off events (their card, their entry in `announcements.ts` and any link only they used) once they're over, but keep the yearly ones (`spiritWear`, `bigGive`, `fallFest`, `afterSchoolEnrollment`) and update their dates. Use `scheduled(w, { invert: true })` for fallback content shown outside a window. Never compare dates with `new Date()`/`toISOString()` (that's UTC); use `seattleToday()`.
 - **`[hidden]` is global `display: none !important`** (in `global.css`), so scheduled and toggled elements hide even when a component sets `display`.
 - **Layouts:** `BaseLayout` has the page head and SEO tags, the announcement bar, the header and the footer. `MessageLayout` wraps it into a centered eagle-and-message page, used for the thank-you pages, the directory info pages (both through `DirectoryMoved.astro`) and the 404. Inner pages start with `PageHero`.
-- **Styling:** design tokens (the green and gold scales, type and spacing) and shared classes (`.btn`, `.card`, `.section`, `.grid-*`, `.split`, `.steps`, `.check-list`, `.callout`) are in `src/styles/global.css`. Use those before writing page-scoped `<style>`. Cards and buttons are CSS classes, not components. Icons come from `Icon.astro`, a fixed set of inline SVGs; to add one, add a path to its `paths` map.
+- **Styling:** design tokens (the green and gold scales, type and spacing) and shared classes (`.btn`, `.card`, `.section`, `.grid-*`, `.split`, `.steps`, `.check-list`, `.callout`) are in `src/styles/global.css`. Use those before writing page-scoped `<style>`. Cards and buttons are CSS classes, not components; the exception is `ActionCard.astro`, a whole-card link with an icon (optional `window` to schedule it, `file` for a PDF on this site, which gets a download icon and opens in a new tab), used for the home-page quick links and on /fundraising. Icons come from `Icon.astro`, a fixed set of inline SVGs; to add one, add a path to its `paths` map.
   A card's icon takes `class="card-icon"`; wrap icon + `<h3>` in `.card-head` to put them side by side.
 - **JavaScript is a progressive enhancement.** The desktop dropdowns are `<details>` elements. On hover devices, hovering opens them and a mouse click won't toggle an open one shut (keyboard activation still toggles). The mobile menu's `<noscript>` fallback in `BaseLayout` shows it inline and makes the header non-sticky below 1000px. The only scripts are the header menu, the schedule script, and the corporate-matching search and copy button.
 - **Big Give progress** has one source: `bigGive.raised` in `announcements.ts`, rendered only through `components/BigGiveProgress.astro` (`size="compact"` on the home card, `"feature"` on /big-give). Don't compute or display the raised amount anywhere else. The headline goal is the community `goal`; `corporateMatchGoal` is shown as a secondary note.
@@ -106,5 +96,5 @@ The five sections run in parallel, each in its own browser, and the whole suite 
 ## Content conventions
 
 - Search for `TODO(PTA)` to find content waiting on a PTA decision. Decisions for the PTA board are tracked in `designs/DECISIONS.md` (none open right now; D1–D6 are resolved and recorded there), and the README links to it. New ones get the next ID (D7…), are never renumbered, and are marked in code with `TODO(PTA) Dn`. `designs/PLAN.md` §8 has the defaults originally taken for D1–D6. Don't invent names, dates or addresses to fill those gaps.
-- **The site is live** at https://www.adamselementarypta.org (launched October 4, 2026) on GitHub Pages, deployed by `.github/workflows/deploy.yml` (the repo is public; Pages source = GitHub Actions). Every push to `main` deploys to production after the checks pass, so treat `main` as live. The domain and its DNS stay at Wix: A records → GitHub's IPs, `www` → `winterfreshx.github.io`. The full record list, rollback and remaining post-launch to-dos are in the README under Deploying.
+- **Hosting:** GitHub Pages, deployed by `.github/workflows/deploy.yml` (the repo is public; Pages source = GitHub Actions; the custom domain comes from `public/CNAME`). Every push to `main` deploys to production after the checks pass, plus a nightly rebuild at 13:00 UTC, so treat `main` as live: make changes on a branch and merge them through a pull request. The domain and its DNS stay at Wix (the Wix site plan is cancelled; only the domain remains there): A records → GitHub's IPs, `www` → `winterfreshx.github.io`. The record list and the optional domain transfer are in the README under Deploying. There is no Wix site to roll back to; undo a bad change by reverting it on `main`.
 - The repo lives under `~/Documents`, and iCloud sync has created `* 2.*` duplicate copies of files before. Astro builds duplicate pages as real routes, so stage files explicitly rather than with `git add -A`.
