@@ -15,16 +15,16 @@
     "screenshot": "node scripts/screenshot.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/nunito": "^5.3.0",
-    "astro": "^7.3.5"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "astro": "^7.5.2"
   },
   "engines": {
     "node": ">=22.23.4"
   },
   "devDependencies": {
-    "playwright": "^1.63.0"
+    "playwright": "^1.66.1"
   },
   "allowScripts": {
     "fsevents": false
