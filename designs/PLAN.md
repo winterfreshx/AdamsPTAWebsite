@@ -1,6 +1,6 @@
 # Adams Elementary PTA — Redesign Plan
 
-Companion docs: [ANALYSIS.md](ANALYSIS.md) (what exists today) · [CHECKLIST.md](CHECKLIST.md) (step-by-step build and verification).
+Companion docs: [ANALYSIS.md](ANALYSIS.md) (what exists today).
 
 ## 1. Goals
 
