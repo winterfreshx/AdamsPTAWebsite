@@ -1,4 +1,5 @@
 import { bigGive } from './announcements';
+import { links } from './links';
 
 export type NavLink = { label: string; href: string; description?: string };
 export type NavGroup = { label: string; items: NavLink[] };
@@ -33,6 +34,15 @@ export const nav: NavGroup[] = [
       { label: 'Konstella App', href: '/communications-app', description: 'Our parent communication app' },
       { label: 'Parent Night Out', href: '/parent-night-out', description: 'Friday fun nights at Adams' },
       { label: 'PTA Calendar', href: '/#calendar', description: 'Meetings & events' },
+    ],
+  },
+  {
+    // These live on the Adams Hub, a separate site, so they open in a new tab with the external-link icon.
+    label: 'After-School',
+    items: [
+      { label: 'Programs & Registration', href: links.afterSchoolHub, description: 'Browse and sign up for classes' },
+      { label: 'Schedule', href: links.afterSchoolSchedule, description: 'When and where programs meet' },
+      { label: 'My Account', href: links.afterSchoolAccount, description: "Your family's registrations" },
     ],
   },
 ];

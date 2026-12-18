@@ -61,6 +61,13 @@ export type Announcement = {
 
 export const announcements: Announcement[] = [
   {
+    id: 'after-school-winter-2027',
+    text: 'After-school program sign-ups are open! The first day of classes is January 4.',
+    cta: { label: 'Sign up', href: links.afterSchoolHub },
+    window: { expires: '2026-12-31' },
+    icon: 'sparkles',
+  },
+  {
     id: 'spirit-wear-2026',
     text: `Eagles Spirit Wear store is open! Orders close ${spiritWear.orderDeadline.replace(/, \d{4}$/, '')}.`,
     cta: { label: 'Shop now', href: links.spiritWearStore },
