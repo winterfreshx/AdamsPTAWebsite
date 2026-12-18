@@ -12,6 +12,11 @@ export const links = {
   membershipSingle: 'https://wspta-00023237.givebacks.com/shop/items/1090196',
   membershipDual: 'https://wspta-00023237.givebacks.com/shop/items/1090197',
 
+  // After-school programs (the PTA's Adams Hub: catalog, registration and parent accounts)
+  afterSchoolHub: 'https://hub.adamselementarypta.org',
+  afterSchoolSchedule: 'https://hub.adamselementarypta.org/schedule',
+  afterSchoolAccount: 'https://hub.adamselementarypta.org/account',
+
   // Scholarship request forms
   afterSchoolScholarshipForm: 'https://forms.gle/z398EwrjjG6nU5oq7',
   suppliesScholarshipForm: 'https://forms.gle/oJHzQ9NpMJ38TgGTA',
@@ -40,6 +45,9 @@ export const links = {
   fredMeyerRewards: 'https://www.fredmeyer.com/topic/community-rewards-4',
   // Was wrapped in an Outlook SafeLinks URL on the Wix site; unwrapped here.
   smithBrothers: 'http://smithbrothersfarms.com/?dc=adamspta',
+
+  // Math Kangaroo USA (registration for the March competition at Adams)
+  mathKangaroo: 'https://mathkangaroo.org/mks/',
 
   // Newsletters
   newsletterSignup:

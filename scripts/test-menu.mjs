@@ -236,8 +236,9 @@ async function testDesktop() {
   await settle(page);
   check('a click after hovering keeps the dropdown open', await page.evaluate(() => document.querySelectorAll('[data-dropdown]')[0].open));
 
-  // Every menu link (desktop + mobile) leads to a real page.
-  const hrefs = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-header] a[href]')].map((a) => a.getAttribute('href').split('#')[0]))]);
+  // Every same-site menu link (desktop + mobile) leads to a real page. Links to other sites (the After-School Hub)
+  // are left to verify's external-link checks.
+  const hrefs = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-header] a[href]')].map((a) => a.getAttribute('href').split('#')[0]).filter((h) => !/^https?:/i.test(h)))]);
   const broken = [];
   for (const href of hrefs) {
     const res = await fetch(server.origin + href);

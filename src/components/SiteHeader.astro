@@ -37,7 +37,12 @@ const groupIsCurrent = (items: { href: string }[]) => items.some((i) => isCurren
                     {group.items.map((item) => (
                       <li>
                         <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                          <span class="dd-label">{item.label}</span>
+                          {/* An outside link's icon goes in the label, so it stays beside the name instead of getting
+                              its own row in this flex column (the middleware sees it and doesn't add another). */}
+                          <span class="dd-label">
+                            {item.label}
+                            {/^https?:/i.test(item.href) && <Icon name="external" class="ext-icon" />}
+                          </span>
                           {item.description && <span class="dd-desc">{item.description}</span>}
                         </a>
                       </li>
