@@ -6,6 +6,8 @@ import EmailLink from '../components/EmailLink.astro';
 import Icon from '../components/Icon.astro';
 import mascot from '../assets/images/eagle-mascot-closeup.png';
 import { school, site } from '../data/site';
+import { schoolTours } from '../data/announcements';
+import { scheduled } from '../data/schedule';
 ---
 
 <BaseLayout title="Future Families" description="Kindergarten and new-student tours at Adams Elementary in Ballard, Seattle. Tours take place in January.">
@@ -23,8 +25,16 @@ import { school, site } from '../data/site';
           You'll have the chance to ask questions, meet our principal and some Adams parents, and see what makes Adams such a
           special place to learn.
         </p>
-        <!-- TODO(PTA): add the January tour dates and sign-up link when they're announced. -->
-        <span class="badge">New family tours: January · details coming soon</span>
+        <!-- The tour dates come from schoolTours in announcements.ts and hide after the last tour; the "coming soon"
+             badge shows the rest of the year. TODO(PTA): add a sign-up link if tours need one. -->
+        <div class="stack" {...scheduled(schoolTours.window)}>
+          <h3>Upcoming tours</h3>
+          <ul class="check-list">
+            {schoolTours.sessions.map((s) => <li>{s}</li>)}
+          </ul>
+          <p>Each tour is a one-hour session. Kids are welcome!</p>
+        </div>
+        <span class="badge" {...scheduled(schoolTours.window, { invert: true })}>New family tours: January · details coming soon</span>
       </div>
       <aside class="card card-accent stack">
         <Image src={mascot} alt="The Adams Eagle mascot" width={140} class="mascot" />
