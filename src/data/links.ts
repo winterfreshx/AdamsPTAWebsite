@@ -47,6 +47,9 @@ export const links = {
   // Was wrapped in an Outlook SafeLinks URL on the Wix site; unwrapped here.
   smithBrothers: 'http://smithbrothersfarms.com/?dc=adamspta',
 
+  // Math Kangaroo USA (registration for the March competition at Adams)
+  mathKangaroo: 'https://mathkangaroo.org/mks/',
+
   // Newsletters
   newsletterSignup:
     'https://visitor.r20.constantcontact.com/manage/optin?v=001te_v6vSd9jsq8LBnJTdiJNlwnwFuicA9LD3QYNjzQV2xVppxprXN4W3StYRXDa4uFN4mebNvwAIFtfq6H-2KT2lcELLKg_CLWIB1BBDVUKU%3D',

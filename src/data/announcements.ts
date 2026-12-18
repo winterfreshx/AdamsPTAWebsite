@@ -42,6 +42,40 @@ export const familyMathNight = {
   window: { expires: '2026-12-10' } satisfies DateWindow,
 };
 
+// Winter 2027 "News & happenings" cards on the home page. Each one hides itself after its last day; remove them once
+// they're over (one-off events), except the tours, which return each winter with new dates.
+
+export const schoolTours = {
+  // Also listed on /prospective-families.
+  sessions: ['Thursday, January 21: 9:00 AM & 6:00 PM', 'Friday, February 5: 9:00 AM'],
+  window: { expires: '2027-02-05' } satisfies DateWindow,
+};
+
+export const generalMeeting = {
+  date: 'Tuesday, January 26',
+  window: { expires: '2027-01-26' } satisfies DateWindow,
+};
+
+export const mathKangaroo = {
+  date: 'Thursday, March 18',
+  time: '2:45–4:00 PM',
+  registrationDeadline: 'January 31, 2027',
+  invitationCode: 'Waseatt0002001@2027mc',
+  // Hidden after the registration deadline, since the card is mainly about signing up.
+  window: { expires: '2027-01-31' } satisfies DateWindow,
+};
+
+export const bookFair = {
+  dates: 'Monday, February 1 – Wednesday, February 3',
+  window: { starts: '2027-01-08', expires: '2027-02-03' } satisfies DateWindow,
+};
+
+export const familyDance = {
+  date: 'Friday, February 5',
+  time: '6:00–8:00 PM',
+  window: { starts: '2027-01-08', expires: '2027-02-05' } satisfies DateWindow,
+};
+
 export const afterSchoolEnrollment = {
   // The home page's "After-School Enrollment" news card (Homeroom sign-up + scholarship form) and its
   // "After-School Programs" quick-link card.

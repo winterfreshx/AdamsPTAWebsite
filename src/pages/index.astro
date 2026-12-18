@@ -10,7 +10,18 @@ import bigGiveLogo from '../assets/images/big-give-logo.png';
 import homeroomLogo from '../assets/images/homeroom-logo.png';
 import fallFestPoster from '../assets/images/fall-fest-2026.png';
 import { links } from '../data/links';
-import { bigGive, spiritWear, afterSchoolEnrollment, fallFest, familyMathNight } from '../data/announcements';
+import {
+  bigGive,
+  spiritWear,
+  afterSchoolEnrollment,
+  fallFest,
+  familyMathNight,
+  schoolTours,
+  generalMeeting,
+  mathKangaroo,
+  bookFair,
+  familyDance,
+} from '../data/announcements';
 import { scheduled } from '../data/schedule';
 import { usd as fmt } from '../lib/format';
 import { site, school, bellTimes } from '../data/site';
@@ -131,6 +142,122 @@ import { schoolYear } from '../data/schoolYear';
             <a class="btn btn-accent" href={links.donateGeneral}><Icon name="heart" /> Donate to Adams</a>
             <a class="btn btn-ghost" href="/fundraising">Where it goes</a>
           </div>
+        </article>
+
+        <!-- Winter 2027 events, in date order. Dates and windows are in announcements.ts. -->
+        <article class="card" {...scheduled(schoolTours.window)}>
+          <span class="news-icon"><Icon name="school" size={28} /></span>
+          <div class="ff-body">
+            <span class="badge">January 21 & February 5</span>
+            <h3>School Tours for Prospective Families</h3>
+          </div>
+          <ul class="check-list">
+            {schoolTours.sessions.map((s) => <li>{s}</li>)}
+          </ul>
+          <p>Join us for a one-hour session to hear from teachers, staff, parents and students about the Adams community.</p>
+          <h4>During your visit, you will:</h4>
+          <ul class="check-list">
+            <li>Tour the school and learn about our mission and community</li>
+            <li>Discover a "Day in the Life" of an Adams kindergartener</li>
+            <li>
+              Hear parent perspectives on unique experiences, including transferring from other schools, special education
+              services, split classes, and more
+            </li>
+          </ul>
+          <p><strong>Kids are welcome!</strong></p>
+          <a class="btn" href="/prospective-families">Information for future families</a>
+        </article>
+
+        <article class="card" {...scheduled(generalMeeting.window)}>
+          <span class="news-icon"><Icon name="users" size={28} /></span>
+          <div class="ff-body">
+            <span class="badge">{generalMeeting.date} · 6:00 PM</span>
+            <h3>PTA General Meeting</h3>
+          </div>
+          <div class="ff-body">
+            <p>
+              All parents welcome! Please join us for our second General Meeting of the school year. These meetings are held
+              three times a year, in September, January and May.
+            </p>
+            <p>
+              The PTA will share upcoming plans for the Adams community, the treasurer will give a budget update, and attendees
+              will have opportunities to vote on important issues. All are welcome to attend, but only current
+              <a href="/pta-membership">PTA members</a> are eligible to vote.
+            </p>
+          </div>
+          <ul class="check-list">
+            <li><strong>Where:</strong> Adams Library</li>
+            <li><strong>6:00–6:30 PM:</strong> Free pizza in the cafeteria</li>
+            <li><strong>6:30 PM:</strong> Meeting begins in the library</li>
+            <li><strong>Childcare:</strong> Free child care is provided</li>
+          </ul>
+        </article>
+
+        <article class="card" {...scheduled(mathKangaroo.window)}>
+          <span class="news-icon"><Icon name="pencil" size={28} /></span>
+          <div class="ff-body">
+            <span class="badge">Register by {mathKangaroo.registrationDeadline}</span>
+            <h3>The Math Kangaroo Competition is coming to Adams!</h3>
+          </div>
+          <p>
+            Math Kangaroo is an exciting international math competition where students solve fun, creative problems designed
+            for all ability levels.
+          </p>
+          <ul class="check-list">
+            <li><strong>Who:</strong> Students in grades K–5</li>
+            <li><strong>When:</strong> {mathKangaroo.date}, 2027, {mathKangaroo.time}</li>
+            <li><strong>Registration deadline:</strong> {mathKangaroo.registrationDeadline}</li>
+            <li><strong>Invitation code:</strong> <code class="invite-code">{mathKangaroo.invitationCode}</code></li>
+          </ul>
+          <p>Sign up online through the Math Kangaroo USA website using the invitation code above.</p>
+          <a class="btn" href={links.mathKangaroo}>Register at Math Kangaroo USA</a>
+        </article>
+
+        <article class="card" {...scheduled(bookFair.window)}>
+          <span class="news-icon"><Icon name="book" size={28} /></span>
+          <div class="ff-body">
+            <span class="badge">February 1–3</span>
+            <h3>The Scholastic Book Fair is coming!</h3>
+          </div>
+          <div class="ff-body">
+            <p>
+              It's that time of year when students can explore plenty of exciting new titles alongside some all-time favorites.
+            </p>
+            <p>
+              In the past, we have held the Book Fair during the school day for students to drop in during free time. This
+              year, we are creating a less disruptive schedule while giving parents the chance to join in on the fun!
+            </p>
+          </div>
+          <ul class="check-list">
+            <li><strong>When:</strong> {bookFair.dates}, 2027</li>
+            <li>
+              <strong>Time:</strong> after school, tentatively 2:30–4:00 PM (Wednesday 1:15–2:45 PM). Final hours to be
+              announced.
+            </li>
+            <li><strong>Where:</strong> the school library</li>
+          </ul>
+          <p>We look forward to seeing you and your students there!</p>
+        </article>
+
+        <article class="card" {...scheduled(familyDance.window)}>
+          <span class="news-icon"><Icon name="sparkles" size={28} /></span>
+          <div class="ff-body">
+            <span class="badge">{familyDance.date} · {familyDance.time}</span>
+            <h3>Our First-Ever Family Dance: Let's Glow, Adams!</h3>
+          </div>
+          <p>
+            Students and families are invited to come together for a fun evening of music, photo booths, dancing and
+            community. Feel free to dress up in your favorite dance gear or come just as you are!
+          </p>
+          <ul class="check-list">
+            <li><strong>When:</strong> {familyDance.date}, 2027, {familyDance.time}</li>
+            <li><strong>Where:</strong> Adams Elementary cafeteria</li>
+            <li>
+              <strong>What to expect:</strong> students will have the chance to pick songs for their classes, pizza will be
+              provided, and a quiet sensory room will be available whenever anyone needs a calmer break.
+            </li>
+          </ul>
+          <p>We can't wait to see you on the dance floor!</p>
         </article>
 
         <article class="card" {...scheduled(familyMathNight.window)}>
@@ -332,6 +459,8 @@ import { schoolYear } from '../data/schoolYear';
   .fall-fest .ff-poster { width: min(100%, 16rem); height: auto; align-self: center; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
   .ff-body { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
   .ff-body p { margin: 0; }
+  /* Long code with no spaces: let it break so it fits a 320px phone. */
+  .invite-code { overflow-wrap: anywhere; }
   @media (min-width: 640px) {
     .happening .fall-fest { flex-direction: row; align-items: center; gap: var(--space-6); }
     .fall-fest .ff-poster { flex: none; width: 13rem; }
