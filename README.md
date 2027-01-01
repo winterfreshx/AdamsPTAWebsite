@@ -11,73 +11,82 @@ green and gold, built mobile-first with [Astro](https://astro.build).
 
 ## Run it locally
 
-Requires Node.js 22.23.4 or newer.
+Use Node.js 22.23.4 or newer and npm 9.6.5 or newer. From the repository root, install the locked dependencies and start Astro.
 
 ```sh
-npm install
-npm run dev        # http://localhost:4321 with live reload
-npm run build      # production build into dist/
-npm run verify     # link-parity, accessibility and quality checks against dist/
-npm run audit:contrast  # renders every page in Playwright's Chromium and checks text contrast; first run: npx playwright install chromium
-npm run test:links # unit tests for the external-link (new tab + icon) rule
-npm run test:menu  # tests the menu on iPhone (WebKit), Android and desktop (Chromium); first run: npx playwright install chromium webkit
-npm run screenshot -- /big-give --width 375 --date 2026-10-23  # screenshot a built page (see scripts/screenshot.mjs)
-npm run preview    # serve dist/ locally
+npm ci
+npm run dev        # http://localhost:4321
 ```
 
-## Updating content (no coding needed)
+### Check a change before publishing
 
-Most updates are one-line edits in `src/data/`:
+Install the two Playwright browsers on first setup and after upgrading Playwright. Then run the same checks as [the deployment workflow](.github/workflows/deploy.yml).
+
+```sh
+npx playwright install chromium webkit
+npm run build && npm run verify && npm run test:links && npm run audit:contrast && npm run test:menu
+```
+
+Rebuild after editing. The static checks, contrast audit, menu tests, screenshots and `npm run preview` all read the last build in `dist/`.
+The browser checks cover rendered text contrast, mobile and desktop navigation, and narrow screens down to 320 pixels.
+
+### Check links
+
+- `npm run verify` checks root-relative links and their anchors, old Wix routes, links and emails carried over from the crawl, and external link markup. Keep [the original crawl](designs/crawl/) intact. Record intentional replacements in `ALLOW` in [verify-links.mjs](scripts/verify-links.mjs) with a reason.
+- `npm run test:links` tests the code that adds new-tab behavior, icons and screen reader text. Neither command contacts outside sites.
+- Open changed destinations from the preview. Check the final page title, organization and purpose after redirects. A successful response can still be an error page or a vendor homepage. For payments, forms and sign-ins, check the landing page without submitting anything.
+
+## Updating content
+
+Start with the files below. Page-specific text and some event labels live in `src/pages/<page-name>.astro`. Search for `TODO(PTA)` to find pending updates.
 
 | To change… | Edit |
 |---|---|
-| Announcement bar, and the dates for Spirit Wear, the Big Give, Fall Fest and after-school enrollment. Each date window turns the announcement, the home-page card and the Donate button on and off automatically, in Seattle time, with no rebuild needed. **Update the dates each year.** | `src/data/announcements.ts` |
+| Announcements, campaigns, school tours and home page events. Review the dates and links each season. | `src/data/announcements.ts` |
 | **Big Give amount raised:** change the one number `bigGive.raised` (for example `raised: 9_492.47,`). The home page card and the Big Give page both update from it. The community `goal` and `corporateMatchGoal` are next to it. | `src/data/announcements.ts` → `bigGive` |
 | **Big Give pledge form (flyer PDF):** replace the file each year, keeping the same name | `public/big-give-pledge-form.pdf` |
 | **New Family Packet (PDF):** replace the file when it's updated, keeping the same name | `public/adams-new-family-packet.pdf` |
-| Exec board, every PTA email address, grade reps | `src/data/contacts.ts` |
-| Bell times, address, principal, Tax ID, land acknowledgment | `src/data/site.ts` |
+| Exec board, PTA inboxes, grade reps and class Facebook groups | `src/data/contacts.ts` |
+| Bell times, address, principal, map link, Tax ID, land acknowledgment | `src/data/site.ts` |
 | The school year shown on directory and exec-board labels. **Update each summer**, and shift the grade-rep grade labels in `contacts.ts` to match. | `src/data/schoolYear.ts` |
-| PayPal / Givebacks / Konstella / form / calendar / RSVP links | `src/data/links.ts` |
-| Corporate matching employers (keep them alphabetical) | `src/data/corporateMatching.ts` |
-| Moveathon sponsors (logo files go in `src/assets/images/sponsors/`) | `src/data/sponsors.ts` |
-| Menu items | `src/data/nav.ts` |
+| Adams Hub, Homeroom, newsletter, PayPal, Givebacks, Konstella, forms and calendars | `src/data/links.ts` |
+| Corporate matching employers and portals. Keep them alphabetical and use `note: 'Ask HR'` if no portal is confirmed. | `src/data/corporateMatching.ts` |
+| Moveathon sponsors and Big Give supporter websites. Logos go in `src/assets/images/sponsors/`. | `src/data/sponsors.ts` |
+| Header and footer menus | `src/data/nav.ts` |
 
 ### How dated content turns itself on and off
 
-The Spirit Wear and Big Give items each have a date window in `src/data/announcements.ts`, such as
-`window: { starts: '2026-10-01', expires: '2026-10-31' }`. Both dates are Seattle dates and both are included: the item
-appears on `starts` and disappears after `expires`. Either can be left out (no `starts` means "from now", no `expires`
-means "until further notice").
+Edit [announcements.ts](src/data/announcements.ts) and deploy the change. The browser checks the Seattle date on each page load.
+Both dates in `window: { starts: '2027-01-08', expires: '2027-02-03' }` are included. Omit either date to leave that end open.
+Once deployed, the item appears and disappears on schedule. The nightly build refreshes the defaults for visitors without JavaScript and for crawlers.
 
-A window controls everything tied to that campaign:
-
-| Window | What it switches |
+| Setting | What to review |
 |---|---|
-| `spiritWear.window` | the Spirit Wear announcement and the home-page Spirit Wear card |
-| `fallFest.window` | the home-page Fall Fest card, shown through the day of the event. Update its date, time, poster and window for next year's event. |
-| `afterSchoolEnrollment.window` | on the home page, the "After-School Enrollment" news card (Homeroom sign-up and scholarship form) and the "After-School Programs" quick link. **Set new dates when enrollment reopens each year.** |
-| `bigGive.window` | the Big Give announcement; on the home page, the Big Give card and hero button (outside the window, a "Support Adams all year long" card and a "Ways to give" button); and the header's **Donate** button (`/big-give` during the window, `/fundraising` otherwise) |
+| `spiritWear.window` | The announcement and home card share a deadline. Update the label and store link too. |
+| `bigGive.window` | The announcement, home card and hero button promote the campaign. Donate switches from `/fundraising` to `/big-give` during the window. |
+| `fallFest.window` | Update the home card, poster, volunteer link and the date written in the announcement text. |
+| `schoolTours` | Sessions appear on the home page and Future Families. Check the home card’s date badge and the month mentioned in `prospective-families.astro` separately. |
+| `generalMeeting`, `mathKangaroo`, `bookFair`, `familyDance` | Review the winter cards in `index.astro` for times, years and instructions. Math Kangaroo hides after the registration deadline. |
+| `afterSchoolEnrollment.window` | Controls the Homeroom quick link and enrollment card with a scholarship form. Confirm the registration service before reopening these cards. |
 
-Every item is written into every page when the site is built. A small script on each page then checks today's date in
-Seattle each time someone opens the page, and hides whatever is outside its window. So an announcement clears itself
-on the morning after its `expires` date, with no rebuild or push. When no announcement is showing, the gold bar
-disappears. A nightly rebuild (13:00 UTC, about 5–6 am in Seattle) also refreshes what visitors without JavaScript, and search engines, see.
-To see how a page will look on a given day, build the site and run `npm run screenshot -- / --date 2026-10-23` (the image is saved in `screenshots/`).
+The **After-School** menu always links to Adams Hub for registration, schedules and accounts. Its winter signup notice
+(`after-school-winter-2027` in `announcements`) has its own expiration date. Changing the Homeroom window leaves the Hub notice and menu unchanged.
 
-To add a new announcement, add an entry to the `announcements` list in the same file with its own `window`. A one-off
-event card on the home page works the same way: give it its own entry with a `window` in `announcements.ts` (see
-`fallFest`) and put the card in `src/pages/index.astro` with `scheduled(window)`. Nothing is ever deleted
-automatically. Remove one-off events once they're over, and update the yearly ones when you set up next year's dates.
+To add a notice, add an item to `announcements`. For a home card, apply `scheduled(window)` in `src/pages/index.astro`.
+After a one-time event, remove its card, data and any links used only by that event. Keep recurring items for next year.
 
-Page text lives in `src/pages/<page-name>.astro`, one file per URL. Search the code for `TODO(PTA)` to find content
-that needs a decision or a yearly refresh.
+To preview a date change, build first and capture both sides of the boundary. These screenshots in `screenshots/` show the day before and the day the book fair and dance cards appear.
+
+```sh
+npm run screenshot -- / --date 2027-01-07 --full
+npm run screenshot -- / --date 2027-01-08 --full
+```
 
 ## Deploying
 
 **The site is live at https://www.adamselementarypta.org** (launched October 4, 2026), hosted on GitHub Pages.
 
-Every push to `main` runs `.github/workflows/deploy.yml`: build → `verify` → `test:links` → `audit:contrast` →
+Work on a branch and merge through a pull request. Every push to `main`, a daily run at 13:00 UTC and manual runs trigger the same workflow. It runs build → `verify` → `test:links` → `audit:contrast` →
 `test:menu` → deploy. A failing check stops the deploy, so the live site keeps its last good version. Dated content
 (announcements, the Big Give card, the Donate button) switches over in visitors' browsers, so it doesn't depend on a rebuild.
 
@@ -117,8 +126,11 @@ If the domain were ever disconnected, GitHub would serve the site under `/AdamsP
 and the next deploy would build for that sub-folder with no code change. To test that variant locally:
 
 ```sh
-SITE_URL=https://winterfreshx.github.io SITE_BASE=/AdamsPTAWebsite npm run build
-SITE_BASE=/AdamsPTAWebsite npm run verify && SITE_BASE=/AdamsPTAWebsite npm run audit:contrast
+(
+  export SITE_URL=https://winterfreshx.github.io SITE_BASE=/AdamsPTAWebsite
+  npm run build && npm run verify && npm run test:links && npm run audit:contrast && npm run test:menu
+)
+npm run build  # restore the default root build
 ```
 
 ### Optional: transferring the domain away from Wix

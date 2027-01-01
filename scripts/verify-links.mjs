@@ -1,5 +1,5 @@
 // Parity + quality checks for the built site. Run `npm run build && npm run verify`.
-// See designs/CHECKLIST.md Phase 9.
+// These checks inspect local files only. See README.md for live link checks.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +32,14 @@ const builtMails = new Set([...allHrefs].filter((h) => h.startsWith('mailto:')).
 
 // Links intentionally not carried over, each with a reason.
 const ALLOW = {
+  'visitor.r20.constantcontact.com/manage/optin?v=001te_v6vSd9jsq8LBnJTdiJ': 'error page, replaced with the school’s working Adams PTA signup form',
+  'www.seattleschools.org/volunteer': 'updated to the SPS volunteer department page',
+  'positiveplace.org/youth-before-after-school-programs/': 'replaced with the Ballard club page',
+  'www.seattle.gov/parks/all-community-centers/ballard-community-center': 'updated to the current Ballard Community Center URL',
+  'www.fredmeyer.com/topic/community-rewards-4': 'updated to the current Community Rewards page',
+  'www.amgen.com/responsibility/amgen-foundation/staff-involvement-programs/': 'replaced with Staff Engagement Programs',
+  'aloha.force.com/alohav3__SAML_LOGIN': 'Salesforce portal returns 404',
+  'www.easymatch.com/real/': 'RealNetworks portal returns 404',
   'app.99pledges.com/fund/adamsmoveathon2023': 'only on the retired /fundraisingold page (2023 campaign)',
   'signupgenius.com/go/5080f44ada82da5ff2-adams2': 'only on the retired /fundraisingold page',
   'nam12.safelinks.protection.outlook.com': 'Outlook SafeLinks wrapper, replaced by the real Smith Brothers URL',

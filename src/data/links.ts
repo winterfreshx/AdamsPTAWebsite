@@ -1,4 +1,4 @@
-// Every outside service the PTA site sends people to. Update URLs here, not in page files.
+// Shared service URLs. Employer, sponsor, class group and map links live with their records.
 // Source of truth for the original values: designs/crawl/external-links.txt
 
 export const links = {
@@ -42,19 +42,19 @@ export const links = {
   spiritWearStore: 'https://www.customink.com/fundraising/adamsspiritwearfall2026',
   moveathonPledge: 'https://app.99pledges.com/fund/adamsmovea',
   boxTops: 'https://www.boxtops4education.com/',
-  fredMeyerRewards: 'https://www.fredmeyer.com/topic/community-rewards-4',
+  fredMeyerRewards: 'https://www.fredmeyer.com/i/community/community-rewards',
   // Was wrapped in an Outlook SafeLinks URL on the Wix site; unwrapped here.
-  smithBrothers: 'http://smithbrothersfarms.com/?dc=adamspta',
+  smithBrothers: 'https://www.smithbrothersfarms.com/?dc=adamspta',
 
   // Math Kangaroo USA (registration for the March competition at Adams)
   mathKangaroo: 'https://mathkangaroo.org/mks/',
 
-  // Newsletters
+  // Email signup form linked from https://adamses.seattleschools.org/resources/school-policies/
   newsletterSignup:
-    'https://visitor.r20.constantcontact.com/manage/optin?v=001te_v6vSd9jsq8LBnJTdiJNlwnwFuicA9LD3QYNjzQV2xVppxprXN4W3StYRXDa4uFN4mebNvwAIFtfq6H-2KT2lcELLKg_CLWIB1BBDVUKU%3D',
+    'https://visitor.r20.constantcontact.com/manage/optin/ea?v=001te_v6vSd9jsq8LBnJTdiJH88R1RnJEKprxeCjPn1JRSOgkyA8fWylOmPq-YUCv1-WAC-C93TzENjhj-HYWxrCPjd7vuV3Q1p9IkTzDk_RXGkQLxeWiFZCvCsaxSJoFLJTuV46ToFPf35Y4bkfmKYUArbDCUB-dBg_jc3n1hq5llNpmPZR5m3mBo1QryTS-xxD_T6ZLNqmnPFIrEtJCdAkA%3D%3D',
 
   // Volunteering
-  spsVolunteerSite: 'http://www.seattleschools.org/volunteer',
+  spsVolunteerSite: 'https://www.seattleschools.org/departments/volunteer/',
   spsVolunteerApplication: 'https://www.seattleschools.org/departments/volunteer/volunteer-application-process/',
   spsVolunteerPortal: 'https://www.seattleschools.org/departments/volunteer/current-returning-volunteers/',
   volunteerRolesDoc: 'https://docs.google.com/document/d/1STb0CcIqIJQb46eiAtF8GvtFQc7Ce_PrSza1sZUOhVo/edit?tab=t.0',
@@ -64,8 +64,8 @@ export const links = {
   homeroomEnrichment: 'https://www.homeroom.com/sites/adams-elementary-school-seattle/enrichment?students=all',
   homeroom: 'https://www.homeroom.com/sites/adams-elementary-school-seattle',
   kidsCo: 'https://www.kidscompany.org/site_locations/adams/',
-  ballardBoysGirlsClub: 'https://positiveplace.org/youth-before-after-school-programs/',
-  ballardCommunityCenter: 'https://www.seattle.gov/parks/all-community-centers/ballard-community-center',
+  ballardBoysGirlsClub: 'https://positiveplace.org/clubs/ballard/',
+  ballardCommunityCenter: 'https://www.seattle.gov/parks/community-centers/ballard-community-center',
 
   // Seattle Public Schools
   adamsSps: 'https://adamses.seattleschools.org/',
